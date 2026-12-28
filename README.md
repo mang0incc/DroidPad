@@ -41,7 +41,7 @@ Easily configure your control pad to support network protocols such as **Bluetoo
 7. LED
 8. GAUGE
 9. LOG
-10. Accelerometer and Gyroscope (If supported by the device)
+10. Accelerometer, Gyroscope and Rotation Vector (If supported by the device)
 
 ## How It Works (4 steps) 
 
@@ -283,6 +283,30 @@ For **Bluetooth** and **Bluetooth LE** : `GYROSCOPE,<x>,<y>,<z>`
 * `x`: Rate of rotation around the **x-axis** in **radians per second (rad/s)**.
 * `y`: Rate of rotation around the **y-axis** in **radians per second (rad/s)**.
 * `z`: Rate of rotation around the **z-axis** in **radians per second (rad/s)**.
+
+---
+
+### **Rotation Vector**
+
+Rotation Vector data is sent in the following JSON format:
+
+```json
+{
+  "type": "ROTATION_VECTOR",
+  "x": 0.0123,
+  "y": -0.0456,
+  "z": 0.0789,
+  "w": 0.9956
+}
+```
+For **Bluetooth** and **Bluetooth LE** : `ROTATION_VECTOR,<x>,<y>,<z>,<w>`
+
+#### **Fields**
+
+* `x`: X component of the unit quaternion.
+* `y`: Y component of the unit quaternion.
+* `z`: Z component of the unit quaternion.
+* `w`: W (scalar) component of the unit quaternion.
 
 ---
 
