@@ -30,6 +30,8 @@ Easily configure your control pad to support network protocols such as **Bluetoo
 4. **Update UI From your Script**  
    You can change the state of SWITCH,SLIDER,LED and GAUGE from your script    
    
+5. **Request Layout Over WebSocket**  
+   A WebSocket client can request the layout of the currently active control pad at any time by sending `{"type":"REQUEST_LAYOUT"}`. DroidPad replies on the same connection with a `LAYOUT` message containing the full layout JSON (control pad info, items and connection config). This lets desktop/PC applications import the layout without QR codes or file exports.
    
 ## Supported Components
 1. Switch
@@ -354,6 +356,21 @@ See Ardunio code template for CSV and JSON parsing [UmerCodez/DroidPad-Arduino-t
 5. Parse structured data from Sockets Services for Vizzy, written to parse data sended by Droid Pad to control vehicles in Juno:New Origins with a mobile phone or tablet [https://github.com/FourthDing/DataProcessingHelper](https://github.com/FourthDing/DataProcessingHelper)
 6. [droidpad.py](https://github.com/mlimonv12/MISE/blob/main/sw/MaqueenLib_proj/droidpad.py) is a Python script that serves as a network bridge between an Android device running DroidPad and the Maqueen robot. It receives commands from DroidPad and translates them into Maqueen’s actions, such as movement, LED control, and buzzer activation.
 7. Linux app that can run commands based on YAML configuration. [https://github.com/filintodelgado/droidpad-companion](https://github.com/filintodelgado/droidpad-companion)
+
+### Requesting the Layout (WebSocket only)
+
+In addition to UI updates, a WebSocket client (for example a desktop companion app) can request the layout of the currently open control pad at runtime. Send:
+
+```json
+{
+  "type": "LAYOUT",
+  "layout": {
+    "controlPad": { ... },
+    "controlPadItems": [ ... ],
+    "connectionConfig": { ... }
+  }
+}
+```
 
 
 
